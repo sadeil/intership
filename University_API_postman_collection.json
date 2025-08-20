@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "University API (Grails /uni)",
+    "_postman_id": "e6e2e2e5-1b54-4f7d-b9e1-uni-demo",
+    "description": "Day 11\u201312: REST API Development \u2014 ready-to-run examples.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/student",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "student"
+          ],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Alice\",\"email\":\"alice@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/course",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "course"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Algorithms 101\",\"code\":\"CS101\",\"credits\":3}"
+        }
+      }
+    },
+    {
+      "name": "Enroll Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/enrollment",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "enrollment"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":1,\"courseId\":1,\"grade\":88.5}"
+        }
+      }
+    },
+    {
+      "name": "List Students",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/student",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "student"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Courses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/course",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "course"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Enrollments (all)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/enrollment",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "enrollment"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Enrollments by studentId",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/enrollment?studentId=1",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "enrollment"
+          ],
+          "query": [
+            {
+              "key": "studentId",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Enrollments by courseId",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/enrollment?courseId=1",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "enrollment"
+          ],
+          "query": [
+            {
+              "key": "courseId",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Student GPA",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8087/uni/student/1/gpa",
+          "host": [
+            "{baseUrl}"
+          ],
+          "path": [
+            "student",
+            "1",
+            "gpa"
+          ]
+        }
+      }
+    }
+  ]
+}
